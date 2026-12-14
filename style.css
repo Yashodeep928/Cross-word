@@ -1,0 +1,16 @@
+#crossword {
+    display: grid;
+    grid-template-columns: repeat(5, 50px);
+    grid-template-rows: repeat(5, 50px);
+    gap: 1px;
+    width: fit-content;
+    background-color: black;
+    border: 1px solid black;
+}
+
+.cell {
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
