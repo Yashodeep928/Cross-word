@@ -1,18 +1,114 @@
+
 <!DOCTYPE html>
 <html lang="mr">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>मराठी शब्दकोडे</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <h1>मराठी शब्दकोडे</h1>
+    <main class="app">
 
-    <div id="crossword"></div>
+        <header>
+            <h1>मराठी शब्दकोडे</h1>
+            <p>संकेत वाचा, अक्षरे भरा आणि शब्द शोधा.</p>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="toolbar">
+
+            <button id="newPuzzle" class="primary">
+                नवीन कोडे
+            </button>
+
+            <button id="checkAnswers">
+                उत्तरे तपासा
+            </button>
+
+            <button id="resetPuzzle">
+                पुन्हा सुरू करा
+            </button>
+
+        </div>
+
+        <div class="progress-area">
+
+            <span id="progress"></span>
+
+            <progress id="progressBar"
+                      value="0"
+                      max="1"
+                      aria-label="भरलेली अक्षरे">
+            </progress>
+
+        </div>
+
+        <div class="game">
+
+            <section class="board-panel">
+
+                <div id="activeClue"
+                     class="active-clue"
+                     aria-live="polite">
+                </div>
+
+                <div class="board-scroll">
+                    <div id="crossword"></div>
+                </div>
+
+                <div class="navigation">
+
+                    <button id="prevCell">
+                        ← मागील
+                    </button>
+
+                    <button id="direction">
+                        दिशा बदला
+                    </button>
+
+                    <button id="nextCell">
+                        पुढील →
+                    </button>
+
+                </div>
+
+                <p class="help">
+                    मराठी कीबोर्ड वापरा. अक्षर पूर्ण झाल्यावर
+                    Enter किंवा बाणाच्या कळीने पुढे जा.
+                    संकेत निवडून शब्द बदला.
+                </p>
+
+                <p id="status"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </section>
+
+            <aside class="clues">
+
+                <section>
+                    <h2>आडवे <span>Across</span></h2>
+                    <ol id="acrossClues"></ol>
+                </section>
+
+                <section>
+                    <h2>उभे <span>Down</span></h2>
+                    <ol id="downClues"></ol>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
 </body>
+
 </html>
